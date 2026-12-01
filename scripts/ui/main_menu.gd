@@ -62,7 +62,9 @@ func _ready() -> void:
 	row.offset_top = -180
 	row.offset_bottom = -50
 	row.grow_horizontal = GROW_DIRECTION_BOTH
-	_button(row, "BTN_ONLINE", func() -> void: get_tree().change_scene_to_file("res://scenes/lobby.tscn"))
+	# Online play uses ENet/UDP, which browsers can't open: the Web build is solo only.
+	if not Settings.is_web():
+		_button(row, "BTN_ONLINE", func() -> void: get_tree().change_scene_to_file("res://scenes/lobby.tscn"))
 	_button(row, "BTN_SHOP", func() -> void: get_tree().change_scene_to_file("res://scenes/shop.tscn"))
 	var play := UITheme.primary(_button(row, "BTN_PLAY", _play))
 	play.custom_minimum_size = Vector2(440, 126)
